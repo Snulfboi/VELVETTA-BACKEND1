@@ -35,6 +35,8 @@ export const api = {
       input: z.object({
         paymentMethod: z.enum(['QRIS', 'VA']),
         amount: z.coerce.number().positive(),
+        productDetails: z.string().optional(),
+        servicesDetails: z.string().optional(),
       }),
       responses: {
         201: z.custom<typeof transactions.$inferSelect>(),

@@ -105,10 +105,6 @@ export default function Login() {
             </Button>
           </form>
         </div>
-        
-        <p className="mt-8 text-sm text-muted-foreground/60 text-center">
-          &copy; {new Date().getFullYear()} Velvetta Inc. All rights reserved.
-        </p>
       </div>
 
       {/* Hero Image Side for larger screens */}
@@ -127,7 +123,7 @@ export default function Login() {
           </h2>
           <div className="w-20 h-1 bg-primary mt-6 mb-6"></div>
           <p className="text-white/70 text-lg font-light leading-relaxed">
-            Manage your premium orders and secure payments through our bespoke administrative experience.
+            Manage your premium orders and secure payments through a bespoke administrative experience.
           </p>
         </div>
       </div>

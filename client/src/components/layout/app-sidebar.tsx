@@ -27,7 +27,7 @@ export function AppSidebar() {
 
   const menuItems = [
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-    { title: "Mock Order", url: "/order", icon: CreditCard },
+    { title: "Create Order", url: "/order", icon: CreditCard },
   ];
 
   return (
