@@ -1,18 +1,42 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, varchar, timestamp, numeric, pgEnum, uuid } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
+export const roleEnum = pgEnum("role", ["SUPERADMIN"]);
+export const paymentMethodEnum = pgEnum("payment_method", ["QRIS", "VA"]);
+export const transactionStatusEnum = pgEnum("status", ["PENDING", "PAID", "FAILED"]);
+
 export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  id: uuid("id").primaryKey().defaultRandom(),
+  username: varchar("username").notNull().unique(),
+  passwordHash: varchar("password_hash").notNull(),
+  role: roleEnum("role").default("SUPERADMIN").notNull(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const transactions = pgTable("transactions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  orderId: varchar("order_id").notNull().unique(),
+  paymentMethod: paymentMethodEnum("payment_method").notNull(),
+  amount: numeric("amount").notNull(),
+  status: transactionStatusEnum("status").default("PENDING").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
+export const insertUserSchema = createInsertSchema(users).omit({ id: true });
+export const insertTransactionSchema = createInsertSchema(transactions).omit({ 
+  id: true, 
+  createdAt: true, 
+  updatedAt: true 
+});
+
 export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
+
+export const loginSchema = z.object({
+  username: z.string(),
+  password: z.string(),
+});
+export type LoginRequest = z.infer<typeof loginSchema>;
