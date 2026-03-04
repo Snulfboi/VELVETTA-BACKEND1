@@ -123,7 +123,9 @@ export async function registerRoutes(
         orderId,
         paymentMethod: input.paymentMethod,
         amount: String(input.amount),
-        status: "PENDING"
+        status: "PENDING",
+        productDetails: input.productDetails,
+        servicesDetails: input.servicesDetails,
       });
 
       res.status(201).json(transaction);

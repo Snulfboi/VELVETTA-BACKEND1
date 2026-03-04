@@ -1,4 +1,4 @@
-import { pgTable, varchar, timestamp, numeric, pgEnum, uuid } from "drizzle-orm/pg-core";
+import { pgTable, varchar, timestamp, numeric, pgEnum, uuid, text } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -18,6 +18,8 @@ export const transactions = pgTable("transactions", {
   orderId: varchar("order_id").notNull().unique(),
   paymentMethod: paymentMethodEnum("payment_method").notNull(),
   amount: numeric("amount").notNull(),
+  productDetails: text("product_details"),
+  servicesDetails: text("services_details"),
   status: transactionStatusEnum("status").default("PENDING").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

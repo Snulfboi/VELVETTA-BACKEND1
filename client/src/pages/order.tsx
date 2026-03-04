@@ -12,6 +12,8 @@ import { QrCode, Building2, Receipt, ArrowRight, Loader2, CheckCircle2 } from "l
 export default function OrderPage() {
   const [amount, setAmount] = useState<string>("1500000");
   const [paymentMethod, setPaymentMethod] = useState<"QRIS" | "VA">("VA");
+  const [productDetails, setProductDetails] = useState<string>("");
+  const [servicesDetails, setServicesDetails] = useState<string>("");
   const [createdOrder, setCreatedOrder] = useState<any>(null);
   
   const createOrder = useCreateOrder();
@@ -26,7 +28,12 @@ export default function OrderPage() {
       return;
     }
 
-    createOrder.mutate({ paymentMethod, amount: numAmount }, {
+    createOrder.mutate({ 
+      paymentMethod, 
+      amount: numAmount,
+      productDetails,
+      servicesDetails
+    }, {
       onSuccess: (data) => {
         setCreatedOrder(data);
         toast({
@@ -48,6 +55,8 @@ export default function OrderPage() {
   const resetForm = () => {
     setCreatedOrder(null);
     setAmount("1500000");
+    setProductDetails("");
+    setServicesDetails("");
   };
 
   return (
@@ -85,6 +94,32 @@ export default function OrderPage() {
                       min="1"
                     />
                   </div>
+                </div>
+
+                <div className="space-y-3">
+                  <Label htmlFor="productDetails" className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    Product Details
+                  </Label>
+                  <Input
+                    id="productDetails"
+                    value={productDetails}
+                    onChange={(e) => setProductDetails(e.target.value)}
+                    className="h-12 bg-background/50 border-border/60 focus:border-primary focus:ring-primary/20 rounded-xl"
+                    placeholder="e.g. Velvetta Diamond Watch"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <Label htmlFor="servicesDetails" className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+                    Services Details
+                  </Label>
+                  <Input
+                    id="servicesDetails"
+                    value={servicesDetails}
+                    onChange={(e) => setServicesDetails(e.target.value)}
+                    className="h-12 bg-background/50 border-border/60 focus:border-primary focus:ring-primary/20 rounded-xl"
+                    placeholder="e.g. Premium Delivery & Insurance"
+                  />
                 </div>
 
                 <div className="space-y-4">
@@ -167,6 +202,18 @@ export default function OrderPage() {
                       <span className="text-muted-foreground font-sans uppercase text-xs tracking-wider">Status</span>
                       <span className="text-amber-500 font-bold bg-amber-500/10 px-2 py-1 rounded">{createdOrder.status}</span>
                     </div>
+                    {createdOrder.productDetails && (
+                      <div className="flex justify-between items-center pb-4 border-b border-border/50">
+                        <span className="text-muted-foreground font-sans uppercase text-xs tracking-wider">Product</span>
+                        <span className="font-bold text-foreground">{createdOrder.productDetails}</span>
+                      </div>
+                    )}
+                    {createdOrder.servicesDetails && (
+                      <div className="flex justify-between items-center pb-4 border-b border-border/50">
+                        <span className="text-muted-foreground font-sans uppercase text-xs tracking-wider">Services</span>
+                        <span className="font-bold text-foreground">{createdOrder.servicesDetails}</span>
+                      </div>
+                    )}
                     <div className="flex justify-between items-center pt-2">
                       <span className="text-muted-foreground font-sans uppercase text-xs tracking-wider">Total</span>
                       <span className="text-xl font-bold text-primary">

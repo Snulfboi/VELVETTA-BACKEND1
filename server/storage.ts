@@ -24,7 +24,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createTransaction(transaction: InsertTransaction): Promise<Transaction> {
-    const [newTx] = await db.insert(transactions).values(transaction).returning();
+    const [newTx] = await db.insert(transactions).values({
+      orderId: transaction.orderId,
+      paymentMethod: transaction.paymentMethod,
+      amount: transaction.amount,
+      status: transaction.status,
+      productDetails: transaction.productDetails,
+      servicesDetails: transaction.servicesDetails,
+    }).returning();
     return newTx;
   }
 
