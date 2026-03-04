@@ -113,6 +113,19 @@ export async function registerRoutes(
     }
   });
 
+  app.delete(api.transactions.delete.path, requireAuth, async (req, res) => {
+    try {
+      const id = req.params.id;
+      const success = await storage.deleteTransaction(id);
+      if (!success) {
+        return res.status(404).json({ message: "Transaction not found" });
+      }
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
   // Orders / Public routes (Mocking payment gateway)
   app.post(api.orders.create.path, async (req, res) => {
     try {

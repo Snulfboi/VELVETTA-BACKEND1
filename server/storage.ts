@@ -10,6 +10,7 @@ export interface IStorage {
   getTransactionByOrderId(orderId: string): Promise<Transaction | undefined>;
   getTransactions(params?: { status?: string; paymentMethod?: string; search?: string }): Promise<Transaction[]>;
   updateTransactionStatus(id: string, status: "PENDING" | "PAID" | "FAILED"): Promise<Transaction | undefined>;
+  deleteTransaction(id: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -67,6 +68,13 @@ export class DatabaseStorage implements IStorage {
       .where(eq(transactions.id, id))
       .returning();
     return updated;
+  }
+
+  async deleteTransaction(id: string): Promise<boolean> {
+    const [deleted] = await db.delete(transactions)
+      .where(eq(transactions.id, id))
+      .returning();
+    return !!deleted;
   }
 }
 
