@@ -1,0 +1,71 @@
+Project Name: Velvetta
+Branding: Purple, Gold, Luxurious aesthetic
+
+Build a backend service in Node.js (Express.js or Fastify) with PostgreSQL as the database engine. 
+The backend integrates with the payment gateway API at https://dashboard-client.sandbox.rintisan.co.id/ 
+to support two payment methods: QRIS and Bank Virtual Account.
+
+Requirements:
+1. Authentication:
+   - Implement login with default credentials:
+     - Username: "Superadminvelvetta"
+     - Password: "Superadminvelvetta"
+   - No registration endpoint allowed.
+   - Use JWT-based session handling.
+   - Protect all dashboard and transaction endpoints with authentication middleware.
+
+2. API Endpoints (max 3 for payment flow):
+   - POST /orders → Create a new payment order (QRIS or VA).
+   - POST /webhook → Handle asynchronous payment notifications from the gateway.
+   - POST /orders/status → Check the status of an existing order.
+
+3. Dashboard Features:
+   - Admin-only dashboard accessible after login.
+   - Velvetta branding: Purple and Gold theme, luxurious UI styling.
+   - View all transactions with filters (by status, payment method).
+   - View transaction details (amount, method, status, timestamps).
+   - Basic transaction management features:
+     - Update transaction status manually (e.g., mark as FAILED).
+     - Export transaction list (CSV/JSON).
+     - Pagination and search.
+
+4. Database Design (PostgreSQL):
+   - Table: users
+     - id (UUID, primary key)
+     - username (string, unique)
+     - password_hash (string)
+     - role (enum: 'SUPERADMIN')
+   - Table: transactions
+     - id (UUID, primary key)
+     - order_id (string, unique)
+     - payment_method (enum: 'QRIS', 'VA')
+     - amount (numeric)
+     - status (enum: 'PENDING', 'PAID', 'FAILED')
+     - created_at (timestamp)
+     - updated_at (timestamp)
+
+5. Implementation Details:
+   - Use Sequelize or Prisma ORM for DB interaction.
+   - Ensure all requests/responses are JSON (POST only, no GET).
+   - Input validation (Joi/Zod).
+   - Secure webhook endpoint with signature verification.
+   - Clear separation of concerns (controllers, services, models).
+   - Dashboard rendered via server-side templates (EJS/Handlebars) or React with Purple/Gold theme.
+
+6. Documentation:
+   - Generate OpenAPI/Swagger docs automatically from code annotations.
+   - Include examples for QRIS and VA order creation.
+   - Provide clear instructions for frontend integration.
+
+7. Code Quality:
+   - ESLint + Prettier for formatting.
+   - Environment variables managed via dotenv.
+   - Error handling middleware for consistent API responses.
+   - Unit tests for core logic (Jest or Mocha).
+
+Deliverables:
+- Clean backend source code in a GitHub-ready repo.
+- PostgreSQL schema migration scripts.
+- Swagger/OpenAPI documentation.
+- Admin dashboard with Velvetta branding (Purple, Gold, Luxurious).
+- Ready-to-integrate endpoints for frontend team.
