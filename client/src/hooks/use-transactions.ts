@@ -51,3 +51,23 @@ export function useUpdateTransactionStatus() {
     },
   });
 }
+
+export function useDeleteTransaction() {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const url = buildUrl(api.transactions.delete.path, { id });
+      
+      const res = await apiFetch(url, {
+        method: api.transactions.delete.method,
+      });
+      
+      if (!res.ok) throw new Error("Failed to delete transaction");
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.transactions.list.path] });
+    },
+  });
+}

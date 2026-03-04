@@ -9,46 +9,46 @@
     --font-sans: 'DM Sans', sans-serif;
     --font-display: 'Playfair Display', serif;
 
-    /* Luxurious Velvetta Theme - Light Mode (Soft Cream and Gold) */
-    --background: 40 33% 98%;
-    --foreground: 265 40% 10%;
+    /* Luxurious Velvetta Theme - Light Mode (Deep Purple and Gold) */
+    --background: 265 45% 8%;
+    --foreground: 40 33% 98%;
     
-    --card: 0 0% 100%;
-    --card-foreground: 265 40% 10%;
+    --card: 265 40% 12%;
+    --card-foreground: 40 33% 98%;
     
-    --popover: 0 0% 100%;
-    --popover-foreground: 265 40% 10%;
+    --popover: 265 40% 12%;
+    --popover-foreground: 40 33% 98%;
     
     /* Signature Gold */
     --primary: 46 65% 52%;
     --primary-foreground: 265 40% 10%;
     
-    /* Deep Velvet Purple */
+    /* Soft Purple Muted */
     --secondary: 265 30% 20%;
-    --secondary-foreground: 46 65% 95%;
+    --secondary-foreground: 40 33% 98%;
     
-    --muted: 40 20% 90%;
-    --muted-foreground: 265 10% 40%;
+    --muted: 265 30% 20%;
+    --muted-foreground: 265 20% 70%;
     
-    --accent: 46 65% 90%;
-    --accent-foreground: 265 40% 10%;
+    --accent: 265 40% 25%;
+    --accent-foreground: 46 65% 52%;
     
-    --destructive: 0 84% 60%;
+    --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 46 30% 85%;
-    --input: 46 30% 85%;
+    --border: 265 30% 25%;
+    --input: 265 30% 25%;
     --ring: 46 65% 52%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 265 40% 12%;
-    --sidebar-foreground: 46 65% 85%;
+    --sidebar-background: 265 50% 6%;
+    --sidebar-foreground: 40 33% 90%;
     --sidebar-primary: 46 65% 52%;
-    --sidebar-primary-foreground: 265 40% 10%;
-    --sidebar-accent: 265 30% 20%;
-    --sidebar-accent-foreground: 46 65% 95%;
-    --sidebar-border: 265 30% 20%;
+    --sidebar-primary-foreground: 265 50% 6%;
+    --sidebar-accent: 265 40% 15%;
+    --sidebar-accent-foreground: 46 65% 85%;
+    --sidebar-border: 265 40% 15%;
     --sidebar-ring: 46 65% 52%;
 
     /* Elevations */

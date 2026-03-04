@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ProtectedLayout } from "@/components/layout/protected-layout";
-import { useTransactions, useUpdateTransactionStatus } from "@/hooks/use-transactions";
+import { useTransactions, useUpdateTransactionStatus, useDeleteTransaction } from "@/hooks/use-transactions";
 import { format } from "date-fns";
 import { 
   Table, 
@@ -53,6 +53,7 @@ export default function Dashboard() {
   });
 
   const updateStatus = useUpdateTransactionStatus();
+  const deleteTransaction = useDeleteTransaction();
 
   const handleStatusChange = (id: string, newStatus: "PENDING" | "PAID" | "FAILED") => {
     updateStatus.mutate({ id, status: newStatus }, {
@@ -67,6 +68,27 @@ export default function Dashboard() {
         toast({
           title: "Update Failed",
           description: "Could not update transaction status.",
+          variant: "destructive",
+        });
+      }
+    });
+  };
+
+  const handleDelete = (id: string) => {
+    if (!confirm("Are you sure you want to delete this transaction? This action cannot be undone.")) return;
+    
+    deleteTransaction.mutate(id, {
+      onSuccess: () => {
+        toast({
+          title: "Transaction Deleted",
+          description: "The transaction has been permanently removed.",
+          className: "bg-emerald-500 text-white border-none",
+        });
+      },
+      onError: () => {
+        toast({
+          title: "Delete Failed",
+          description: "Could not delete transaction.",
           variant: "destructive",
         });
       }
@@ -275,6 +297,13 @@ export default function Dashboard() {
                               onClick={() => handleStatusChange(t.id, 'FAILED')}
                             >
                               <XCircle className="w-4 h-4 mr-2" /> Failed
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator className="bg-border/30" />
+                            <DropdownMenuItem 
+                              className="cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"
+                              onClick={() => handleDelete(t.id)}
+                            >
+                              <XCircle className="w-4 h-4 mr-2" /> Delete
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
